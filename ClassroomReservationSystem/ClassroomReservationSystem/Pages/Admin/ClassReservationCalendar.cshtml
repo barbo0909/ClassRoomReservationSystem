@@ -1,0 +1,47 @@
+@page
+@model ClassroomReservationSystem.Pages.Admin.ClassReservationCalendarModel
+@{
+    ViewData["Title"] = "All Reservations Calendar";
+}
+
+<a asp-page="/Admin/AdminDashboard" class="btn btn-secondary mb-3">← Back to Dashboard</a>
+
+<div class="card shadow-sm p-4">
+    <h3>All Reservations - Calendar View</h3>
+    <div id="calendar"></div>
+</div>
+
+@section Scripts {
+    <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/main.min.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var calendarEl = document.getElementById('calendar');
+
+            var calendar = new FullCalendar.Calendar(calendarEl, {
+                initialView: 'dayGridMonth',
+                height: 650,
+                headerToolbar: {
+                    left: 'prev,next today',
+                    center: 'title',
+                    right: 'dayGridMonth,timeGridWeek,timeGridDay'
+                },
+                events: [
+                    @foreach (var r in Model.AllReservations)
+                    {
+                        <text>
+                        {
+                            title: '@($"{r.Classroom} - {r.TimeSlot} - {r.RequestedBy}")',
+                            start: '@r.Date.ToString("yyyy-MM-dd")',
+                            color: '@(r.IsApproved ? "#28a745" : r.IsRejected ? "#dc3545" : "#ffc107")'
+                        },
+                        </text>
+                    }
+                ]
+            });
+
+            calendar.render();
+        });
+    </script>
+}

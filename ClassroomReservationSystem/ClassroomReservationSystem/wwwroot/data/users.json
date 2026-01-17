@@ -1,0 +1,18 @@
+[
+  {
+    "Username": "admin",
+    "Password": "admin123",
+    "Role": "Admin",
+    "IsActive": true,
+    "CreatedAt": "2024-05-16T00:00:00",
+    "Email": "barbarosmurat07@icloud.com"
+  },
+  {
+    "Username": "Barbaros",
+    "Password": "12345",
+    "Role": "Instructor",
+    "IsActive": true,
+    "CreatedAt": "2025-05-19T21:11:29.5841712+03:00",
+    "Email": "barbarosmurat07@icloud.com"
+  }
+]

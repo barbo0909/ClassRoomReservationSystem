@@ -1,0 +1,40 @@
+@page
+@model ClassroomReservationSystem.Pages.Instructor.ReservationCalendarModel
+@{
+    ViewData["Title"] = "My Calendar View";
+}
+
+<link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js"></script>
+
+<a asp-page="/Instructor/InstructorDashboard" class="btn btn-secondary mb-3">← Back to Dashboard</a>
+
+<div class="card shadow-sm p-4">
+    <h3>My Reservation Calendar</h3>
+    <div id="calendar"></div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var calendarEl = document.getElementById('calendar');
+            var calendar = new FullCalendar.Calendar(calendarEl, {
+                initialView: 'dayGridMonth',
+                height: 'auto',
+                events: [
+                    @foreach (var res in Model.MyReservations)
+                    {
+                        <text>
+                        {
+                            title: '@($"{res.Classroom} - {res.TimeSlot}")',
+                            start: '@res.Date.ToString("yyyy-MM-dd")',
+                            color: '@(res.IsApproved ? "#28a745" : res.IsRejected ? "#dc3545" : "#ffc107")'
+                        },
+                        </text>
+                    }
+                ]
+            });
+            calendar.render();
+        });
+    </script>
+}

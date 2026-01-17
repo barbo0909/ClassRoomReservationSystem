@@ -1,0 +1,46 @@
+@page
+@model ClassroomReservationSystem.Pages.Admin.RejectedReservationsModel
+@{
+    ViewData["Title"] = "Rejected Reservations";
+}
+
+<div class="container mt-4">
+    <a asp-page="/Admin/AdminDashboard" class="btn btn-secondary mb-4">← Back to Dashboard</a>
+
+    <div class="card shadow-sm p-4">
+        <h3 class="mb-4">Rejected Reservations</h3>
+
+        <div class="table-responsive">
+            <table class="table table-bordered align-middle table-hover">
+                <thead class="table-danger text-dark">
+                    <tr>
+                        <th>Classroom</th>
+                        <th>Date</th>
+                        <th>Time Slot</th>
+                        <th>Requested By</th>
+                        <th>Term</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var reservation in Model.RejectedReservations)
+                    {
+                        <tr class="table-danger">
+                            <td>@reservation.Classroom</td>
+                            <td>@reservation.Date.ToString("dd.MM.yyyy")</td>
+                            <td>@reservation.TimeSlot</td>
+                            <td>@reservation.RequestedBy</td>
+                            <td>@reservation.AcademicTerm?.TermName</td>
+                            <td>
+                                <form method="post" asp-page-handler="Delete">
+                                    <input type="hidden" name="id" value="@reservation.Id" />
+                                    <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

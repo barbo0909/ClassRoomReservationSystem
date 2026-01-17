@@ -1,0 +1,67 @@
+@page
+@model ClassroomReservationSystem.Pages.Admin.ClassFeedbackModel
+@{
+    ViewData["Title"] = "Class Feedback Summary";
+}
+
+<div class="container mt-4">
+    <a asp-page="/Admin/AdminDashboard" class="btn btn-secondary mb-4">← Back to Dashboard</a>
+
+    <div class="card shadow-sm p-4">
+        <h3 class="mb-4">Class Feedback Summary</h3>
+
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Class Name</th>
+                        <th>Average Stars</th>
+                        <th>Feedback Count</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.FeedbackSummaries)
+                    {
+                        <tr>
+                            <td>
+                                <a asp-page="/Admin/ClassDetailFeedback" asp-route-ClassName="@item.ClassName">
+                                    @item.ClassName
+                                </a>
+                            </td>
+                            <td>
+                                <span class="badge bg-warning text-dark">
+                                    ★ @String.Format("{0:0.0}", item.AverageStars)
+                                </span>
+                            </td>
+                            <td>@item.FeedbackCount</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        border-radius: 12px;
+    }
+
+    .badge {
+        font-size: 0.9rem;
+    }
+
+    body.dark-mode .card {
+        background-color: #1e1e1e;
+        color: white;
+    }
+
+    body.dark-mode .table {
+        background-color: #2c2c2c;
+        color: white;
+    }
+
+    body.dark-mode thead {
+        background-color: #3a3a3a;
+    }
+</style>

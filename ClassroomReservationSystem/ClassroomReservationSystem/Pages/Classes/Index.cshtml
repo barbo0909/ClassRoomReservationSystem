@@ -1,0 +1,71 @@
+﻿@page
+@model ClassroomReservationSystem.Pages.Classes.IndexModel
+<a asp-page="/Admin/AdminDashboard" class="btn btn-secondary mb-3">Back to Dashboard</a>
+
+<h2>Class Management</h2>
+
+<button class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#addClassModal">
+    Add New Class
+</button>
+
+<div class="modal fade" id="addClassModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form method="post" asp-page-handler="Add">
+                <div class="modal-header">
+                    <h5 class="modal-title">Add New Class</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label>Class Name</label>
+                        <input asp-for="NewClass.ClassName" class="form-control" required />
+                    </div>
+                    <div class="mb-3">
+                        <label>Person Count</label>
+                        <input asp-for="NewClass.PersonCount" class="form-control" type="number" required />
+                    </div>
+                    <div class="mb-3">
+                        <label>Description</label>
+                        <input asp-for="NewClass.Description" class="form-control" />
+                    </div>
+                    
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-success">Save</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<table class="table table-bordered mt-4">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Class Name</th>
+            <th>Person Count</th>
+            <th>Description</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.ClassList)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td>@item.ClassName</td>
+                <td>@item.PersonCount</td>
+                <td>@item.Description</td>
+                
+                <td>
+                    <form method="post" asp-page-handler="Delete">
+                        <input type="hidden" name="id" value="@item.Id" />
+                        <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Delete this class?');">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

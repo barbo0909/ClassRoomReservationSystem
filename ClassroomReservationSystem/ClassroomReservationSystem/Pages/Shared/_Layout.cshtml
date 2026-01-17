@@ -1,0 +1,62 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - ClassroomReservationSystem</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/ClassroomReservationSystem.styles.css" asp-append-version="true" />
+    <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.9/index.global.min.css" rel="stylesheet" />
+    <style>
+        body {
+            background-image: url('/images/turkiye-armasi.png');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-position: center;
+        }
+    </style>
+</head>
+<body>
+    <button id="themeToggleBtn" class="btn btn-sm btn-secondary btn-toggle-theme">Toggle Theme</button>
+
+    <header class="text-end p-3">
+        @if (Context.Request.Path.Value != "/Account/Login")
+        {
+            <a class="btn btn-outline-danger" asp-page="/Account/Logout">Logout</a>
+        }
+    </header>
+
+    <div class="container mt-4">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.9/index.global.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+    <script>
+    const body = document.body;
+    const toggleBtn = document.getElementById('themeToggleBtn');
+
+    const savedTheme = sessionStorage.getItem('theme') || 'light';
+    body.classList.add(savedTheme + "-mode");
+
+    toggleBtn.addEventListener("click", () => {
+        body.classList.toggle("dark-mode");
+        body.classList.toggle("light-mode");
+
+        const newTheme = body.classList.contains("dark-mode") ? "dark" : "light";
+        sessionStorage.setItem("theme", newTheme);
+    });
+</script>
+
+</body>
+</html>

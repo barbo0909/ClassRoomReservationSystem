@@ -1,0 +1,179 @@
+﻿@page
+@model ClassroomReservationSystem.Pages.Admin.ReservationApprovalModel
+@{
+    ViewData["Title"] = "Admin Reservation Approval";
+}
+
+<div class="container mt-4">
+    <a asp-page="/Admin/AdminDashboard" class="btn btn-secondary mb-4">← Back to Dashboard</a>
+
+    <div class="card shadow-sm p-4">
+        <h3 class="mb-4">Reservation Approval Panel</h3>
+
+        <form method="get" class="mb-4">
+            <div class="row g-2">
+                <div class="col-md-6">
+                    <select asp-for="SelectedTermId" class="form-select">
+                        <option value="">-- Active Term --</option>
+                        @foreach (var term in Model.AllTerms)
+                        {
+                            <option value="@term.Id">@term.TermName @(term.IsActive ? "(Active)" : "")</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-primary w-100">Filter</button>
+                </div>
+            </div>
+        </form>
+
+        <div class="table-responsive">
+            <table class="table table-bordered align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Classroom</th>
+                        <th>Date</th>
+                        <th>Time Slot</th>
+                        <th>Requested By</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var res in Model.AllReservations)
+                    {
+                        string rowClass = "";
+                        if (Model.HolidayIds.Contains(res.Id)) { rowClass = "table-danger"; }
+                        else if (Model.ConflictIds.Contains(res.Id)) { rowClass = "table-warning"; }
+
+                        <tr class="@rowClass">
+                            <td>@res.Classroom</td>
+                            <td>@res.Date.ToString("dd.MM.yyyy")</td>
+                            <td>@res.TimeSlot</td>
+                            <td>@res.RequestedBy</td>
+                            <td>
+                                @if (res.IsApproved)
+                                {
+                                    <span class="badge bg-success">Approved</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">Pending</span>
+                                }
+                            </td>
+                            <td>
+                                @if (!res.IsApproved)
+                                {
+                                    <button class="btn btn-sm btn-success me-1" data-bs-toggle="modal" data-bs-target="#approveModal" data-id="@res.Id">Approve</button>
+                                    <button class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#rejectModal" data-id="@res.Id">Reject</button>
+                                }
+                                else
+                                {
+                                    <span class="text-success">Approved</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="approveModal" tabindex="-1">
+    <div class="modal-dialog">
+        <form method="post" asp-page-handler="Approve">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title">Approve Reservation</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="approveReservationId" name="id" />
+                    Are you sure you want to approve this reservation?
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-success">Yes</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="modal fade" id="rejectModal" tabindex="-1">
+    <div class="modal-dialog">
+        <form method="post" asp-page-handler="Reject">
+            <div class="modal-content">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title">Reject Reservation</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="rejectReservationId" name="id" />
+                    Are you sure you want to reject this reservation?
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-danger">Yes</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    var approveModal = document.getElementById('approveModal');
+    approveModal.addEventListener('show.bs.modal', function (event) {
+        var button = event.relatedTarget;
+        var id = button.getAttribute('data-id');
+        document.getElementById('approveReservationId').value = id;
+    });
+
+    var rejectModal = document.getElementById('rejectModal');
+    rejectModal.addEventListener('show.bs.modal', function (event) {
+        var button = event.relatedTarget;
+        var id = button.getAttribute('data-id');
+        document.getElementById('rejectReservationId').value = id;
+    });
+</script>
+}
+
+<style>
+    .card {
+        border-radius: 12px;
+    }
+
+    .form-select {
+        border-radius: 8px;
+    }
+
+    .table td, .table th {
+        vertical-align: middle;
+    }
+
+    body.dark-mode .card {
+        background-color: #1e1e1e;
+        color: white;
+    }
+
+    body.dark-mode .form-select {
+        background-color: #2c2c2c;
+        color: white;
+        border: 1px solid #444;
+    }
+
+    body.dark-mode .table {
+        background-color: #2c2c2c;
+        color: white;
+    }
+
+    body.dark-mode thead {
+        background-color: #3a3a3a;
+    }
+
+    .badge {
+        font-size: 0.9rem;
+    }
+</style>

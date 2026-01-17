@@ -1,0 +1,45 @@
+@page
+@model ClassroomReservationSystem.Pages.Admin.ClassListModel
+@{
+    ViewData["Title"] = "Class List";
+}
+
+<div class="container mt-4">
+    <a asp-page="/Admin/AdminDashboard" class="btn btn-secondary mb-4">← Back to Dashboard</a>
+
+    <div class="card shadow-sm p-4">
+        <h3 class="mb-4">All Classes</h3>
+
+        <div class="table-responsive">
+            <table class="table table-bordered align-middle table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>Class Name</th>
+                        <th>Person Count</th>
+                        <th>Average Rating</th>
+                        
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var cls in Model.Classes)
+                    {
+                        var avg = Model.Feedbacks
+                            .Where(f => f.ClassName == cls.ClassName)
+                            .Select(f => f.StarRating)
+                            .DefaultIfEmpty(0)
+                            .Average();
+
+                        <tr>
+                            <td>@cls.ClassName</td>
+                            <td>@cls.PersonCount</td>
+                            <td>
+                                <span class="badge bg-warning text-dark">★ @avg.ToString("0.0")</span>
+                            </td>
+                           
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

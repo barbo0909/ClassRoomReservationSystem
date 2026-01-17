@@ -1,0 +1,141 @@
+@page
+@model ClassroomReservationSystem.Pages.Admin.TermManagementModel
+@{
+    ViewData["Title"] = "Academic Term Management";
+}
+
+<div class="container mt-4">
+    <a asp-page="/Admin/AdminDashboard" class="btn btn-secondary mb-4">← Back to Dashboard</a>
+
+    <div class="card shadow-sm p-4 mb-5">
+        <h3 class="mb-4">Academic Term Management</h3>
+
+        <form method="post" class="mb-4">
+            <label class="form-label">New Term Name</label>
+            <input asp-for="NewTerm.TermName" class="form-control mb-2" required />
+            <button type="submit" class="btn btn-primary w-100">Create Term</button>
+        </form>
+
+        <hr />
+
+        <form method="post" asp-page-handler="Edit" class="mb-4">
+            <label class="form-label">Edit Existing Term</label>
+            <div class="row g-2">
+                <div class="col-md-5">
+                    <select name="id" class="form-select" required>
+                        @foreach (var term in Model.Terms)
+                        {
+                            <option value="@term.Id">@term.TermName</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-5">
+                    <input name="newName" class="form-control" placeholder="New term name..." required />
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-warning w-100">Update</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <div class="card shadow-sm p-4">
+        <h4 class="mb-4">Existing Terms</h4>
+
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Term</th>
+                        <th>Status</th>
+                        <th>Created</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var term in Model.Terms)
+                {
+                    <tr>
+                        <td>@term.TermName</td>
+                        <td>
+                            @if (term.IsActive)
+                            {
+                                <span class="badge bg-success">Active</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">Inactive</span>
+                            }
+                        </td>
+                        <td>@term.CreatedAt.ToString("dd.MM.yyyy")</td>
+                        <td>
+                            @if (!term.IsActive)
+                            {
+                                <form method="post" asp-page-handler="Activate" style="display:inline;">
+                                    <input type="hidden" name="id" value="@term.Id" />
+                                    <button class="btn btn-success btn-sm">Set Active</button>
+                                </form>
+                                <form method="post" asp-page-handler="Delete" style="display:inline;">
+                                    <input type="hidden" name="id" value="@term.Id" />
+                                    <button class="btn btn-danger btn-sm" onclick="return confirm('Are you sure?')">Delete</button>
+                                </form>
+                            }
+                            else
+                            {
+                                <span class="text-success me-2">Current</span>
+                                <form method="post" asp-page-handler="Delete" style="display:inline;">
+                                    <input type="hidden" name="id" value="@term.Id" />
+                                    <button class="btn btn-danger btn-sm" onclick="return confirm('Delete current term? This action is irreversible.')">Delete</button>
+                                </form>
+                            }
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        border-radius: 12px;
+    }
+
+    .form-control, .form-select {
+        border-radius: 8px;
+    }
+
+    .badge {
+        font-size: 0.9rem;
+    }
+
+    .btn {
+        border-radius: 6px;
+    }
+
+    body.dark-mode .card {
+        background-color: #1e1e1e;
+        color: white;
+    }
+
+    body.dark-mode .form-control,
+    body.dark-mode .form-select {
+        background-color: #2c2c2c;
+        color: white;
+        border: 1px solid #444;
+    }
+
+    body.dark-mode .table {
+        background-color: #2c2c2c;
+        color: white;
+    }
+
+    body.dark-mode .table thead {
+        background-color: #3a3a3a;
+    }
+
+    body.dark-mode .badge {
+        color: white;
+    }
+</style>

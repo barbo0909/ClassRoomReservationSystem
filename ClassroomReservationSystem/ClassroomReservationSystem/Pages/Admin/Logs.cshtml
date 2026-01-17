@@ -1,0 +1,127 @@
+@page
+@model ClassroomReservationSystem.Pages.Admin.LogsModel
+@{
+    ViewData["Title"] = "System Logs";
+}
+
+<div class="container mt-4">
+    <a asp-page="/Admin/AdminDashboard" class="btn btn-secondary mb-4">← Back to Dashboard</a>
+
+    <div class="card shadow-sm p-4">
+        <h3 class="mb-4">System Logs</h3>
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <form method="get" class="d-flex gap-2 mb-0">
+                <input type="text" name="search" class="form-control" placeholder="Search by user or action" value="@Model.Search" />
+                <button type="submit" class="btn btn-primary">Search</button>
+            </form>
+            <form method="post" asp-page-handler="ClearAll" onsubmit="return confirm('Are you sure you want to delete ALL logs?');">
+                <button type="submit" class="btn btn-danger">🗑️ Clear All Logs</button>
+            </form>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Timestamp</th>
+                        <th>User</th>
+                        <th>Action</th>
+                        <th>Result</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.LogEntries.Count == 0)
+                    {
+                        <tr>
+                            <td colspan="4" class="text-center text-muted">No logs found.</td>
+                        </tr>
+                    }
+                    else
+                    {
+                        @foreach (var log in Model.LogEntries)
+                        {
+                            <tr>
+                                <td>@log.Timestamp.ToString("dd.MM.yyyy HH:mm:ss")</td>
+                                <td>@log.UserName</td>
+                                <td>@log.Action</td>
+                                <td>
+                                    @if (log.Result == "Success")
+                                    {
+                                        <span class="badge bg-success">Success</span>
+                                    }
+                                    else if (log.Result == "Failed")
+                                    {
+                                        <span class="badge bg-danger">Failed</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary">@log.Result</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mt-3">
+            <span>Page @Model.PageNumber of @Model.TotalPages</span>
+            <div>
+                @if (Model.PageNumber > 1)
+                {
+                    <a class="btn btn-outline-secondary btn-sm me-2"
+                       asp-page="./Logs"
+                       asp-route-PageNumber="@(Model.PageNumber - 1)"
+                       asp-route-Search="@Model.Search">← Previous</a>
+                }
+                @if (Model.PageNumber < Model.TotalPages)
+                {
+                    <a class="btn btn-outline-primary btn-sm"
+                       asp-page="./Logs"
+                       asp-route-PageNumber="@(Model.PageNumber + 1)"
+                       asp-route-Search="@Model.Search">Next →</a>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        border-radius: 12px;
+    }
+
+    .form-control {
+        border-radius: 8px;
+    }
+
+    .badge {
+        font-size: 0.85rem;
+    }
+
+    body.dark-mode .card {
+        background-color: #1e1e1e;
+        color: white;
+    }
+
+    body.dark-mode .form-control {
+        background-color: #2c2c2c;
+        color: white;
+        border: 1px solid #444;
+    }
+
+    body.dark-mode .table {
+        background-color: #2c2c2c;
+        color: white;
+    }
+
+    body.dark-mode thead {
+        background-color: #3a3a3a;
+    }
+
+    body.dark-mode .badge {
+        color: white;
+    }
+</style>
